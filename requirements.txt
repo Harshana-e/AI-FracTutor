@@ -1,0 +1,2 @@
+owlready2>=0.45
+pytest>=7.0

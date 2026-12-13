@@ -1,0 +1,28 @@
+digraph G {
+  rankdir=TB; bgcolor="white"; fontname="DejaVu Sans"; nodesep=0.35; ranksep=0.6;
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, color="#3B4CCA", fillcolor="#EEF0FB", penwidth=1.4];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#5F6577"];
+  subgraph cluster_ui { label="Presentation layer (Tkinter)"; style="rounded,dashed"; color="#9AA3E6"; fontsize=12;
+    ui [label="Learn tab\nquestion • answer • hints\n'Why this question?' panel"];
+    dash [label="Progress dashboard\n(open learner model,\nbadges, XP, streaks)"];
+    map [label="Concept map &\nOntology explorer"];
+  }
+  subgraph cluster_logic { label="Tutoring logic (Python)"; style="rounded,dashed"; color="#9AA3E6"; fontsize=12;
+    ped [label="Pedagogical module\nadaptive path planner\nquestion selection\nworked solutions", fillcolor="#E6F4EC", color="#2E9E5B"];
+    diag [label="Diagnosis module\nanswer parser +\nbuggy-rule matcher", fillcolor="#E6F4EC", color="#2E9E5B"];
+    lm [label="Learner model\nBayesian Knowledge\nTracing + misconception log", fillcolor="#E6F4EC", color="#2E9E5B"];
+    llm [label="FracBot\n(grounded LLM,\noffline fallback)", fillcolor="#F3E8FB", color="#5B2A86"];
+  }
+  subgraph cluster_kb { label="Knowledge layer"; style="rounded,dashed"; color="#9AA3E6"; fontsize=12;
+    svc [label="Ontology service\nOwlready2 + SPARQL", fillcolor="#FFF4E0", color="#8A5A00"];
+    owl [label="fractutor.owl\n(OWL 2, built in Protégé)\nclasses • properties •\nindividuals • SWRL", shape=cylinder, fillcolor="#FFF4E0", color="#8A5A00"];
+    hermit [label="HermiT reasoner\n(classification,\ntransitivity, SWRL)", fillcolor="#FFF4E0", color="#8A5A00"];
+    json [label="learners.json\n(nickname + progress)", shape=cylinder, fillcolor="#F4F6FB", color="#5F6577"];
+  }
+  api [label="LLM API\n(optional)", shape=ellipse, fillcolor="#FFFFFF", color="#5B2A86"];
+  ui -> diag [label="answer"]; diag -> lm [label="evidence"]; lm -> ped; ped -> ui [label="next item +\nexplanation"];
+  diag -> svc [dir=both, label="misconception\nrules"]; ped -> svc [dir=both, label="prerequisites,\nexercises, hints"];
+  svc -> owl [dir=both]; svc -> hermit [dir=both, label="infer"];
+  lm -> json [dir=both]; dash -> lm [dir=back]; map -> svc [dir=back];
+  ui -> llm [label="Ask FracBot"]; llm -> api [style=dashed]; llm -> svc [label="context", style=dashed];
+}

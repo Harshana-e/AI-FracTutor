@@ -1,0 +1,14 @@
+digraph H {
+  rankdir=LR; fontname="DejaVu Sans"; nodesep=0.12; ranksep=0.45;
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, fillcolor="#EEF0FB", color="#3B4CCA"];
+  edge [dir=back, arrowtail=empty, color="#5F6577"];
+  "owl:Thing" [fillcolor="#FFFFFF"];
+  "owl:Thing" -> {LearningConcept Exercise Misconception LearningResource Learner};
+  LearningConcept -> {RepresentationConcept ComparisonConcept ConversionConcept OperationConcept};
+  OperationConcept -> {AdditiveOperationConcept MultiplicativeOperationConcept};
+  LearningResource -> {Hint WorkedExample};
+  node [fillcolor="#E6F4EC", color="#2E9E5B", style="rounded,filled,dashed"];
+  LearningConcept -> {KeystoneConcept AdvancedConcept};
+  Exercise -> {IntroductoryExercise ChallengeExercise DiagnosticExercise OperationExercise};
+  Learner -> LearnerNeedingRemediation;
+}

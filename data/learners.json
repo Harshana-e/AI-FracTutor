@@ -1,0 +1,242 @@
+{
+ "Hishara": {
+  "nickname": "Hishara",
+  "mastery": {
+   "FractionNotation": 0.972,
+   "EquivalentFractions": 0.972,
+   "SimplifyingFractions": 0.9762,
+   "AddSubtractLikeDenominators": 0.9695,
+   "ComparingFractions": 0.8737,
+   "AddSubtractUnlikeDenominators": 0.1326
+  },
+  "misconceptions": {
+   "DenominatorOnlyConversion": 2
+  },
+  "active_misconceptions": {
+   "DenominatorOnlyConversion": 0
+  },
+  "attempts": [
+   {
+    "exercise": "Ex01",
+    "concept": "FractionNotation",
+    "answer": "3/8",
+    "status": "correct",
+    "hints_used": 0,
+    "misconceptions": [],
+    "timestamp": 1797180364.8610802
+   },
+   {
+    "exercise": "Ex03",
+    "concept": "FractionNotation",
+    "answer": "7/12",
+    "status": "correct",
+    "hints_used": 0,
+    "misconceptions": [],
+    "timestamp": 1797180452.784301
+   },
+   {
+    "exercise": "Ex04",
+    "concept": "FractionNotation",
+    "answer": "4/9",
+    "status": "correct",
+    "hints_used": 0,
+    "misconceptions": [],
+    "timestamp": 1797180470.519524
+   },
+   {
+    "exercise": "Ex06",
+    "concept": "EquivalentFractions",
+    "answer": "6",
+    "status": "correct",
+    "hints_used": 0,
+    "misconceptions": [],
+    "timestamp": 1797180521.273076
+   },
+   {
+    "exercise": "Ex07",
+    "concept": "EquivalentFractions",
+    "answer": "9",
+    "status": "correct",
+    "hints_used": 0,
+    "misconceptions": [],
+    "timestamp": 1797180532.4442618
+   },
+   {
+    "exercise": "Ex08",
+    "concept": "EquivalentFractions",
+    "answer": "20",
+    "status": "correct",
+    "hints_used": 0,
+    "misconceptions": [],
+    "timestamp": 1797180547.629825
+   },
+   {
+    "exercise": "Ex09",
+    "concept": "SimplifyingFractions",
+    "answer": "1/2",
+    "status": "correct",
+    "hints_used": 0,
+    "misconceptions": [],
+    "timestamp": 1797180558.144238
+   },
+   {
+    "exercise": "Ex10",
+    "concept": "SimplifyingFractions",
+    "answer": "2/3",
+    "status": "incorrect",
+    "hints_used": 0,
+    "misconceptions": [],
+    "timestamp": 1797180582.663349
+   },
+   {
+    "exercise": "Ex10",
+    "concept": "SimplifyingFractions",
+    "answer": "3/4",
+    "status": "correct",
+    "hints_used": 0,
+    "misconceptions": [],
+    "timestamp": 1797180633.6389701
+   },
+   {
+    "exercise": "Ex11",
+    "concept": "SimplifyingFractions",
+    "answer": "2/3",
+    "status": "correct",
+    "hints_used": 0,
+    "misconceptions": [],
+    "timestamp": 1797180644.346573
+   },
+   {
+    "exercise": "Ex12",
+    "concept": "SimplifyingFractions",
+    "answer": "2/3",
+    "status": "correct",
+    "hints_used": 0,
+    "misconceptions": [],
+    "timestamp": 1797180664.49543
+   },
+   {
+    "exercise": "Ex17",
+    "concept": "AddSubtractLikeDenominators",
+    "answer": "3/5",
+    "status": "correct",
+    "hints_used": 0,
+    "misconceptions": [],
+    "timestamp": 1797180722.412624
+   },
+   {
+    "exercise": "Ex19",
+    "concept": "AddSubtractLikeDenominators",
+    "answer": "2/3",
+    "status": "incorrect",
+    "hints_used": 0,
+    "misconceptions": [],
+    "timestamp": 1797180735.517736
+   },
+   {
+    "exercise": "Ex19",
+    "concept": "AddSubtractLikeDenominators",
+    "answer": "3/4",
+    "status": "correct",
+    "hints_used": 0,
+    "misconceptions": [],
+    "timestamp": 1797180753.2621598
+   },
+   {
+    "exercise": "Ex18",
+    "concept": "AddSubtractLikeDenominators",
+    "answer": "3/7",
+    "status": "correct",
+    "hints_used": 0,
+    "misconceptions": [],
+    "timestamp": 1797180765.837805
+   },
+   {
+    "exercise": "Ex20",
+    "concept": "AddSubtractLikeDenominators",
+    "answer": "8/9",
+    "status": "incorrect",
+    "hints_used": 0,
+    "misconceptions": [],
+    "timestamp": 1797180795.6947908
+   },
+   {
+    "exercise": "Ex20",
+    "concept": "AddSubtractLikeDenominators",
+    "answer": "2/3",
+    "status": "correct",
+    "hints_used": 0,
+    "misconceptions": [],
+    "timestamp": 1797180836.642262
+   },
+   {
+    "exercise": "Ex19",
+    "concept": "AddSubtractLikeDenominators",
+    "answer": "3/4",
+    "status": "correct",
+    "hints_used": 0,
+    "misconceptions": [],
+    "timestamp": 1797180850.112654
+   },
+   {
+    "exercise": "Ex14",
+    "concept": "ComparingFractions",
+    "answer": ">",
+    "status": "correct",
+    "hints_used": 0,
+    "misconceptions": [],
+    "timestamp": 1797180920.093332
+   },
+   {
+    "exercise": "Ex15",
+    "concept": "ComparingFractions",
+    "answer": "=",
+    "status": "correct",
+    "hints_used": 0,
+    "misconceptions": [],
+    "timestamp": 1797180951.268408
+   },
+   {
+    "exercise": "Ex21",
+    "concept": "AddSubtractUnlikeDenominators",
+    "answer": "3/4",
+    "status": "correct",
+    "hints_used": 0,
+    "misconceptions": [],
+    "timestamp": 1797181681.092538
+   },
+   {
+    "exercise": "Ex22",
+    "concept": "AddSubtractUnlikeDenominators",
+    "answer": "1/4",
+    "status": "incorrect",
+    "hints_used": 0,
+    "misconceptions": [
+     "DenominatorOnlyConversion"
+    ],
+    "timestamp": 1797181711.6549382
+   },
+   {
+    "exercise": "Ex22",
+    "concept": "AddSubtractUnlikeDenominators",
+    "answer": "1/4",
+    "status": "incorrect",
+    "hints_used": 8,
+    "misconceptions": [
+     "DenominatorOnlyConversion"
+    ],
+    "timestamp": 1797181839.222729
+   }
+  ],
+  "xp": 270,
+  "streak": 0,
+  "best_streak": 7,
+  "badges": [
+   "Mastered: Fraction notation",
+   "Streak x5",
+   "Mastered: Equivalent fractions",
+   "Mastered: Simplifying fractions",
+   "Mastered: Adding & subtracting (same denominator)"
+  ]
+ }
+}

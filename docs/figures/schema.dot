@@ -1,0 +1,15 @@
+digraph S {
+  rankdir=LR; fontname="DejaVu Sans"; nodesep=0.5; ranksep=1.0;
+  node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, fillcolor="#FFF4E0", color="#8A5A00"];
+  edge [fontname="DejaVu Sans", fontsize=9, color="#3B4CCA", fontcolor="#3B4CCA"];
+  Learner; LearningConcept; Exercise; Misconception; Hint; WorkedExample;
+  LearningConcept -> LearningConcept [label="hasPrerequisite (transitive)\n⊒ hasDirectPrerequisite"];
+  Exercise -> LearningConcept [label="assessesConcept (functional)"];
+  Exercise -> Misconception [label="targetsMisconception"];
+  Misconception -> LearningConcept [label="relatedToConcept\nremediatedBy"];
+  LearningConcept -> Hint [label="hasHint"];
+  LearningConcept -> WorkedExample [label="hasWorkedExample"];
+  Learner -> LearningConcept [label="hasMastered\nneedsReview (SWRL R1)"];
+  Learner -> Misconception [label="holdsMisconception"];
+  Learner -> Exercise [label="recommendedExercise (SWRL R2)"];
+}

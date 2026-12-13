@@ -1,0 +1,2050 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://www.semanticweb.org/fractutor/ontology#"
+     xml:base="http://www.semanticweb.org/fractutor/ontology"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:swrl="http://www.w3.org/2003/11/swrl#"
+     xmlns:swrlb="http://www.w3.org/2003/11/swrlb#">
+    <owl:Ontology rdf:about="http://www.semanticweb.org/fractutor/ontology">
+        <rdfs:comment>FracTutor ontology - fraction arithmetic for Key Stage 3 learners (COM7032M ITS prototype).</rdfs:comment>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#assessesConcept -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/fractutor/ontology#assessesConcept">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/fractutor/ontology#isAssessedBy"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/fractutor/ontology#LearningConcept"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#hasDirectPrerequisite -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/fractutor/ontology#hasDirectPrerequisite">
+        <rdfs:subPropertyOf rdf:resource="http://www.semanticweb.org/fractutor/ontology#hasPrerequisite"/>
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/fractutor/ontology#isDirectPrerequisiteOf"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/fractutor/ontology#LearningConcept"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/fractutor/ontology#LearningConcept"/>
+        <rdfs:comment>Asserted (simple) prerequisite link; a sub-property of the transitive hasPrerequisite.</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#hasHint -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/fractutor/ontology#hasHint">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/fractutor/ontology#LearningConcept"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/fractutor/ontology#Hint"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#hasMastered -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/fractutor/ontology#hasMastered">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/fractutor/ontology#Learner"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/fractutor/ontology#LearningConcept"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#hasPrerequisite -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/fractutor/ontology#hasPrerequisite">
+        <owl:inverseOf rdf:resource="http://www.semanticweb.org/fractutor/ontology#isPrerequisiteOf"/>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/fractutor/ontology#LearningConcept"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/fractutor/ontology#LearningConcept"/>
+        <rdfs:comment>Transitive: if C needs B and B needs A then C needs A.</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#hasWorkedExample -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/fractutor/ontology#hasWorkedExample">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/fractutor/ontology#LearningConcept"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/fractutor/ontology#WorkedExample"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#holdsMisconception -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/fractutor/ontology#holdsMisconception">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/fractutor/ontology#Learner"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/fractutor/ontology#Misconception"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#isAssessedBy -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/fractutor/ontology#isAssessedBy"/>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#isDirectPrerequisiteOf -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/fractutor/ontology#isDirectPrerequisiteOf">
+        <rdfs:subPropertyOf rdf:resource="http://www.semanticweb.org/fractutor/ontology#isPrerequisiteOf"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#isPrerequisiteOf -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/fractutor/ontology#isPrerequisiteOf">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#needsReview -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/fractutor/ontology#needsReview">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/fractutor/ontology#Learner"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/fractutor/ontology#LearningConcept"/>
+        <rdfs:comment>Inferred by SWRL rule R1 from the learner&apos;s misconceptions.</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#recommendedExercise -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/fractutor/ontology#recommendedExercise">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/fractutor/ontology#Learner"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <rdfs:comment>Inferred by SWRL rule R2.</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#relatedToConcept -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/fractutor/ontology#relatedToConcept">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/fractutor/ontology#Misconception"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/fractutor/ontology#LearningConcept"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#remediatedBy -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/fractutor/ontology#remediatedBy">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/fractutor/ontology#Misconception"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/fractutor/ontology#LearningConcept"/>
+        <rdfs:comment>The concept that should be revisited to repair the misconception.</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#targetsMisconception -->
+
+    <owl:ObjectProperty rdf:about="http://www.semanticweb.org/fractutor/ontology#targetsMisconception">
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <rdfs:range rdf:resource="http://www.semanticweb.org/fractutor/ontology#Misconception"/>
+        <rdfs:comment>A wrong answer to this exercise can reveal the misconception.</rdfs:comment>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#correctAnswer -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/fractutor/ontology#correctAnswer">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#curriculumOrder -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/fractutor/ontology#curriculumOrder">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/fractutor/ontology#LearningConcept"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#description -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/fractutor/ontology#description">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#diagnosticRule -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/fractutor/ontology#diagnosticRule">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/fractutor/ontology#Misconception"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#difficultyLevel -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/fractutor/ontology#difficultyLevel">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#displayName -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/fractutor/ontology#displayName">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#explanationText -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/fractutor/ontology#explanationText">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/fractutor/ontology#WorkedExample"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#feedbackText -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/fractutor/ontology#feedbackText">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/fractutor/ontology#Misconception"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#hintLevel -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/fractutor/ontology#hintLevel">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/fractutor/ontology#Hint"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#hintText -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/fractutor/ontology#hintText">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/fractutor/ontology#Hint"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#operandA -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/fractutor/ontology#operandA">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#operandB -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/fractutor/ontology#operandB">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#operationType -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/fractutor/ontology#operationType">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#questionText -->
+
+    <owl:DatatypeProperty rdf:about="http://www.semanticweb.org/fractutor/ontology#questionText">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#AdditiveOperationConcept -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/fractutor/ontology#AdditiveOperationConcept">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/fractutor/ontology#OperationConcept"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/fractutor/ontology#MultiplicativeOperationConcept"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#AdvancedConcept -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/fractutor/ontology#AdvancedConcept">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/fractutor/ontology#LearningConcept"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/fractutor/ontology#hasPrerequisite"/>
+                        <owl:someValuesFrom>
+                            <owl:Class>
+                                <owl:intersectionOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="http://www.semanticweb.org/fractutor/ontology#LearningConcept"/>
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="http://www.semanticweb.org/fractutor/ontology#hasPrerequisite"/>
+                                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/fractutor/ontology#LearningConcept"/>
+                                    </owl:Restriction>
+                                </owl:intersectionOf>
+                            </owl:Class>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/fractutor/ontology#LearningConcept"/>
+        <rdfs:comment>A concept at least two prerequisite steps away from the foundations.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#ChallengeExercise -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/fractutor/ontology#ChallengeExercise">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/fractutor/ontology#difficultyLevel"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</xsd:minInclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#ComparisonConcept -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/fractutor/ontology#ComparisonConcept">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/fractutor/ontology#LearningConcept"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#ConversionConcept -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/fractutor/ontology#ConversionConcept">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/fractutor/ontology#LearningConcept"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#DiagnosticExercise -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/fractutor/ontology#DiagnosticExercise">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/fractutor/ontology#targetsMisconception"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/fractutor/ontology#Misconception"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Exercise -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/fractutor/ontology#Exercise">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/fractutor/ontology#assessesConcept"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://www.semanticweb.org/fractutor/ontology#LearningConcept"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/fractutor/ontology#correctAnswer"/>
+                <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/fractutor/ontology#questionText"/>
+                <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/fractutor/ontology#difficultyLevel"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment>A free-response practice item that assesses exactly one learning concept.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Hint -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/fractutor/ontology#Hint">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/fractutor/ontology#LearningResource"/>
+        <owl:disjointWith rdf:resource="http://www.semanticweb.org/fractutor/ontology#WorkedExample"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#IntroductoryExercise -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/fractutor/ontology#IntroductoryExercise">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/fractutor/ontology#difficultyLevel"/>
+                        <owl:someValuesFrom>
+                            <rdfs:Datatype>
+                                <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+                                <owl:withRestrictions rdf:parseType="Collection">
+                                    <rdf:Description>
+                                        <xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</xsd:maxInclusive>
+                                    </rdf:Description>
+                                </owl:withRestrictions>
+                            </rdfs:Datatype>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#KeystoneConcept -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/fractutor/ontology#KeystoneConcept">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/fractutor/ontology#LearningConcept"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/fractutor/ontology#isDirectPrerequisiteOf"/>
+                        <owl:minQualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">2</owl:minQualifiedCardinality>
+                        <owl:onClass rdf:resource="http://www.semanticweb.org/fractutor/ontology#LearningConcept"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/fractutor/ontology#LearningConcept"/>
+        <rdfs:comment>A concept that directly unlocks two or more others - teach it thoroughly.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Learner -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/fractutor/ontology#Learner">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+        <rdfs:comment>A pupil using the tutor. Only a nickname is stored (data minimisation).</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#LearnerNeedingRemediation -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/fractutor/ontology#LearnerNeedingRemediation">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/fractutor/ontology#Learner"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/fractutor/ontology#holdsMisconception"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/fractutor/ontology#Misconception"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/fractutor/ontology#Learner"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#LearningConcept -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/fractutor/ontology#LearningConcept">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/fractutor/ontology#description"/>
+                <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/fractutor/ontology#curriculumOrder"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onDataRange rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment>A unit of fraction knowledge that can be taught and assessed (a knowledge component).</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#LearningResource -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/fractutor/ontology#LearningResource">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Misconception -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/fractutor/ontology#Misconception">
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/fractutor/ontology#relatedToConcept"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/fractutor/ontology#LearningConcept"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/fractutor/ontology#remediatedBy"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/fractutor/ontology#LearningConcept"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/fractutor/ontology#diagnosticRule"/>
+                <owl:someValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment>A systematic, documented error pattern (&apos;buggy rule&apos;) in learners&apos; fraction reasoning.</rdfs:comment>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#MultiplicativeOperationConcept -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/fractutor/ontology#MultiplicativeOperationConcept">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/fractutor/ontology#OperationConcept"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#OperationConcept -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/fractutor/ontology#OperationConcept">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/fractutor/ontology#LearningConcept"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://www.semanticweb.org/fractutor/ontology#hasDirectPrerequisite"/>
+                <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/fractutor/ontology#LearningConcept"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#OperationExercise -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/fractutor/ontology#OperationExercise">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="http://www.semanticweb.org/fractutor/ontology#assessesConcept"/>
+                        <owl:someValuesFrom rdf:resource="http://www.semanticweb.org/fractutor/ontology#OperationConcept"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#RepresentationConcept -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/fractutor/ontology#RepresentationConcept">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/fractutor/ontology#LearningConcept"/>
+    </owl:Class>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#WorkedExample -->
+
+    <owl:Class rdf:about="http://www.semanticweb.org/fractutor/ontology#WorkedExample">
+        <rdfs:subClassOf rdf:resource="http://www.semanticweb.org/fractutor/ontology#LearningResource"/>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#AddAcross -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#AddAcross">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Misconception"/>
+        <relatedToConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#AddSubtractLikeDenominators"/>
+        <relatedToConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#AddSubtractUnlikeDenominators"/>
+        <remediatedBy rdf:resource="http://www.semanticweb.org/fractutor/ontology#AddSubtractLikeDenominators"/>
+        <diagnosticRule>ADD_ACROSS</diagnosticRule>
+        <displayName>Adding numerators and denominators</displayName>
+        <feedbackText>You combined the denominators as well as the numerators. The denominator tells us the SIZE of the parts and stays the same once the parts match - only the numerators are added or subtracted.</feedbackText>
+        <rdfs:label xml:lang="en">Adding numerators and denominators</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#AddSubtractLikeDenominators -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#AddSubtractLikeDenominators">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#AdditiveOperationConcept"/>
+        <hasDirectPrerequisite rdf:resource="http://www.semanticweb.org/fractutor/ontology#FractionNotation"/>
+        <hasHint rdf:resource="http://www.semanticweb.org/fractutor/ontology#Hint_AddSubtractLikeDenominators_1"/>
+        <hasHint rdf:resource="http://www.semanticweb.org/fractutor/ontology#Hint_AddSubtractLikeDenominators_2"/>
+        <hasWorkedExample rdf:resource="http://www.semanticweb.org/fractutor/ontology#WorkedExample_AddSubtractLikeDenominators"/>
+        <curriculumOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</curriculumOrder>
+        <description>When denominators are equal the parts are the same size, so add or subtract the numerators and keep the denominator: 1/5 + 2/5 = 3/5.</description>
+        <displayName>Adding &amp; subtracting (same denominator)</displayName>
+        <rdfs:label xml:lang="en">Adding &amp; subtracting (same denominator)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#AddSubtractUnlikeDenominators -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#AddSubtractUnlikeDenominators">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#AdditiveOperationConcept"/>
+        <hasDirectPrerequisite rdf:resource="http://www.semanticweb.org/fractutor/ontology#AddSubtractLikeDenominators"/>
+        <hasDirectPrerequisite rdf:resource="http://www.semanticweb.org/fractutor/ontology#EquivalentFractions"/>
+        <hasHint rdf:resource="http://www.semanticweb.org/fractutor/ontology#Hint_AddSubtractUnlikeDenominators_1"/>
+        <hasHint rdf:resource="http://www.semanticweb.org/fractutor/ontology#Hint_AddSubtractUnlikeDenominators_2"/>
+        <hasWorkedExample rdf:resource="http://www.semanticweb.org/fractutor/ontology#WorkedExample_AddSubtractUnlikeDenominators"/>
+        <curriculumOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</curriculumOrder>
+        <description>Convert both fractions to equivalent fractions with a common denominator (ideally the lowest common multiple), then add or subtract the numerators.</description>
+        <displayName>Adding &amp; subtracting (different denominators)</displayName>
+        <rdfs:label xml:lang="en">Adding &amp; subtracting (different denominators)</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#AdditiveEquivalence -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#AdditiveEquivalence">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Misconception"/>
+        <relatedToConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#EquivalentFractions"/>
+        <remediatedBy rdf:resource="http://www.semanticweb.org/fractutor/ontology#EquivalentFractions"/>
+        <diagnosticRule>ADDITIVE_EQUIVALENCE</diagnosticRule>
+        <displayName>Adding instead of multiplying for equivalence</displayName>
+        <feedbackText>It seems you added the same amount to the top and bottom. Equivalent fractions come from MULTIPLYING (or dividing) both by the same number.</feedbackText>
+        <rdfs:label xml:lang="en">Adding instead of multiplying for equivalence</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#ComparingFractions -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#ComparingFractions">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#ComparisonConcept"/>
+        <hasDirectPrerequisite rdf:resource="http://www.semanticweb.org/fractutor/ontology#EquivalentFractions"/>
+        <hasHint rdf:resource="http://www.semanticweb.org/fractutor/ontology#Hint_ComparingFractions_1"/>
+        <hasHint rdf:resource="http://www.semanticweb.org/fractutor/ontology#Hint_ComparingFractions_2"/>
+        <hasWorkedExample rdf:resource="http://www.semanticweb.org/fractutor/ontology#WorkedExample_ComparingFractions"/>
+        <curriculumOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</curriculumOrder>
+        <description>To compare fractions, rewrite them with a common denominator (or as decimals) and compare the numerators. A larger denominator means smaller parts.</description>
+        <displayName>Comparing fractions</displayName>
+        <rdfs:label xml:lang="en">Comparing fractions</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#CrossMultiplication -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#CrossMultiplication">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Misconception"/>
+        <relatedToConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#MultiplyingFractions"/>
+        <remediatedBy rdf:resource="http://www.semanticweb.org/fractutor/ontology#MultiplyingFractions"/>
+        <diagnosticRule>CROSS_MULTIPLY</diagnosticRule>
+        <displayName>Cross-multiplying when multiplying</displayName>
+        <feedbackText>When multiplying fractions we multiply straight across (top × top, bottom × bottom), not diagonally.</feedbackText>
+        <rdfs:label xml:lang="en">Cross-multiplying when multiplying</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#DemoLearner -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#DemoLearner">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Learner"/>
+        <hasMastered rdf:resource="http://www.semanticweb.org/fractutor/ontology#FractionNotation"/>
+        <holdsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#AddAcross"/>
+        <displayName>Demo learner (sample individual)</displayName>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#DenominatorOnlyConversion -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#DenominatorOnlyConversion">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Misconception"/>
+        <relatedToConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#AddSubtractUnlikeDenominators"/>
+        <remediatedBy rdf:resource="http://www.semanticweb.org/fractutor/ontology#EquivalentFractions"/>
+        <diagnosticRule>DENOMINATOR_ONLY</diagnosticRule>
+        <displayName>Changing denominators without numerators</displayName>
+        <feedbackText>You found a common denominator but did not change the numerators to match. Whatever you multiply the denominator by, you must multiply the numerator by as well.</feedbackText>
+        <rdfs:label xml:lang="en">Changing denominators without numerators</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#DividingFractions -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#DividingFractions">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#MultiplicativeOperationConcept"/>
+        <hasDirectPrerequisite rdf:resource="http://www.semanticweb.org/fractutor/ontology#MultiplyingFractions"/>
+        <hasHint rdf:resource="http://www.semanticweb.org/fractutor/ontology#Hint_DividingFractions_1"/>
+        <hasHint rdf:resource="http://www.semanticweb.org/fractutor/ontology#Hint_DividingFractions_2"/>
+        <hasWorkedExample rdf:resource="http://www.semanticweb.org/fractutor/ontology#WorkedExample_DividingFractions"/>
+        <curriculumOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">9</curriculumOrder>
+        <description>Dividing by a fraction is the same as multiplying by its reciprocal: keep the first fraction, change ÷ to ×, flip the second fraction (KCF).</description>
+        <displayName>Dividing fractions</displayName>
+        <rdfs:label xml:lang="en">Dividing fractions</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#EquivalentFractions -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#EquivalentFractions">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#RepresentationConcept"/>
+        <hasDirectPrerequisite rdf:resource="http://www.semanticweb.org/fractutor/ontology#FractionNotation"/>
+        <hasHint rdf:resource="http://www.semanticweb.org/fractutor/ontology#Hint_EquivalentFractions_1"/>
+        <hasHint rdf:resource="http://www.semanticweb.org/fractutor/ontology#Hint_EquivalentFractions_2"/>
+        <hasWorkedExample rdf:resource="http://www.semanticweb.org/fractutor/ontology#WorkedExample_EquivalentFractions"/>
+        <curriculumOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</curriculumOrder>
+        <description>Multiplying or dividing the numerator and the denominator by the same non-zero number gives an equivalent fraction with the same value, e.g. 3/4 = 9/12.</description>
+        <displayName>Equivalent fractions</displayName>
+        <rdfs:label xml:lang="en">Equivalent fractions</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Ex01 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Ex01">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <assessesConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#FractionNotation"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#NotationReversed"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#PartToPartConfusion"/>
+        <correctAnswer>3/8</correctAnswer>
+        <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficultyLevel>
+        <operandA>3/8</operandA>
+        <operationType>identify</operationType>
+        <questionText>A pizza is cut into 8 equal slices and 3 slices are eaten. What fraction of the pizza is eaten?</questionText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Ex02 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Ex02">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <assessesConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#FractionNotation"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#NotationReversed"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#PartToPartConfusion"/>
+        <correctAnswer>2/5</correctAnswer>
+        <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficultyLevel>
+        <operandA>2/5</operandA>
+        <operationType>identify</operationType>
+        <questionText>A chocolate bar has 5 equal pieces and 2 of them are shaded. What fraction is shaded?</questionText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Ex03 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Ex03">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <assessesConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#FractionNotation"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#NotationReversed"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#PartToPartConfusion"/>
+        <correctAnswer>7/12</correctAnswer>
+        <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficultyLevel>
+        <operandA>7/12</operandA>
+        <operationType>identify</operationType>
+        <questionText>There are 12 pupils in a group and 7 of them walk to school. What fraction of the group walks to school?</questionText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Ex04 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Ex04">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <assessesConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#FractionNotation"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#NotationReversed"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#PartToPartConfusion"/>
+        <correctAnswer>4/9</correctAnswer>
+        <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</difficultyLevel>
+        <operandA>4/9</operandA>
+        <operationType>identify</operationType>
+        <questionText>A bag holds 4 red counters and 5 blue counters. What fraction of all the counters are red?</questionText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Ex05 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Ex05">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <assessesConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#EquivalentFractions"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#AdditiveEquivalence"/>
+        <correctAnswer>2</correctAnswer>
+        <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficultyLevel>
+        <operandA>1/2</operandA>
+        <operandB>4</operandB>
+        <operationType>equivalent</operationType>
+        <questionText>Complete the equivalent fraction: 1/2 = ?/4. Type the missing numerator.</questionText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Ex06 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Ex06">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <assessesConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#EquivalentFractions"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#AdditiveEquivalence"/>
+        <correctAnswer>6</correctAnswer>
+        <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficultyLevel>
+        <operandA>2/3</operandA>
+        <operandB>9</operandB>
+        <operationType>equivalent</operationType>
+        <questionText>Complete the equivalent fraction: 2/3 = ?/9. Type the missing numerator.</questionText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Ex07 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Ex07">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <assessesConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#EquivalentFractions"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#AdditiveEquivalence"/>
+        <correctAnswer>9</correctAnswer>
+        <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficultyLevel>
+        <operandA>3/4</operandA>
+        <operandB>12</operandB>
+        <operationType>equivalent</operationType>
+        <questionText>Complete the equivalent fraction: 3/4 = ?/12. Type the missing numerator.</questionText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Ex08 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Ex08">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <assessesConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#EquivalentFractions"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#AdditiveEquivalence"/>
+        <correctAnswer>20</correctAnswer>
+        <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</difficultyLevel>
+        <operandA>5/6</operandA>
+        <operandB>24</operandB>
+        <operationType>equivalent</operationType>
+        <questionText>Complete the equivalent fraction: 5/6 = ?/24. Type the missing numerator.</questionText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Ex09 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Ex09">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <assessesConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#SimplifyingFractions"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#NotFullySimplified"/>
+        <correctAnswer>1/2</correctAnswer>
+        <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficultyLevel>
+        <operandA>2/4</operandA>
+        <operationType>simplify</operationType>
+        <questionText>Write 2/4 in its simplest form.</questionText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Ex10 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Ex10">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <assessesConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#SimplifyingFractions"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#NotFullySimplified"/>
+        <correctAnswer>3/4</correctAnswer>
+        <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficultyLevel>
+        <operandA>6/8</operandA>
+        <operationType>simplify</operationType>
+        <questionText>Write 6/8 in its simplest form.</questionText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Ex11 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Ex11">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <assessesConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#SimplifyingFractions"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#NotFullySimplified"/>
+        <correctAnswer>2/3</correctAnswer>
+        <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficultyLevel>
+        <operandA>12/18</operandA>
+        <operationType>simplify</operationType>
+        <questionText>Write 12/18 in its simplest form.</questionText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Ex12 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Ex12">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <assessesConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#SimplifyingFractions"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#NotFullySimplified"/>
+        <correctAnswer>2/3</correctAnswer>
+        <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</difficultyLevel>
+        <operandA>24/36</operandA>
+        <operationType>simplify</operationType>
+        <questionText>Write 24/36 in its simplest form.</questionText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Ex13 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Ex13">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <assessesConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#ComparingFractions"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#WholeNumberBias"/>
+        <correctAnswer>&lt;</correctAnswer>
+        <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficultyLevel>
+        <operandA>1/4</operandA>
+        <operandB>3/4</operandB>
+        <operationType>compare</operationType>
+        <questionText>Which symbol makes this true? 1/4  ?  3/4   (type &lt;, &gt; or =)</questionText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Ex14 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Ex14">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <assessesConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#ComparingFractions"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#WholeNumberBias"/>
+        <correctAnswer>&gt;</correctAnswer>
+        <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficultyLevel>
+        <operandA>1/3</operandA>
+        <operandB>1/5</operandB>
+        <operationType>compare</operationType>
+        <questionText>Which symbol makes this true? 1/3  ?  1/5   (type &lt;, &gt; or =)</questionText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Ex15 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Ex15">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <assessesConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#ComparingFractions"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#WholeNumberBias"/>
+        <correctAnswer>=</correctAnswer>
+        <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficultyLevel>
+        <operandA>2/3</operandA>
+        <operandB>4/6</operandB>
+        <operationType>compare</operationType>
+        <questionText>Which symbol makes this true? 2/3  ?  4/6   (type &lt;, &gt; or =)</questionText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Ex16 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Ex16">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <assessesConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#ComparingFractions"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#WholeNumberBias"/>
+        <correctAnswer>&lt;</correctAnswer>
+        <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</difficultyLevel>
+        <operandA>4/7</operandA>
+        <operandB>3/5</operandB>
+        <operationType>compare</operationType>
+        <questionText>Which symbol makes this true? 4/7  ?  3/5   (type &lt;, &gt; or =)</questionText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Ex17 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Ex17">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <assessesConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#AddSubtractLikeDenominators"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#AddAcross"/>
+        <correctAnswer>3/5</correctAnswer>
+        <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficultyLevel>
+        <operandA>1/5</operandA>
+        <operandB>2/5</operandB>
+        <operationType>add</operationType>
+        <questionText>Calculate 1/5 + 2/5.</questionText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Ex18 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Ex18">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <assessesConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#AddSubtractLikeDenominators"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#AddAcross"/>
+        <correctAnswer>3/7</correctAnswer>
+        <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficultyLevel>
+        <operandA>5/7</operandA>
+        <operandB>2/7</operandB>
+        <operationType>sub</operationType>
+        <questionText>Calculate 5/7 − 2/7.</questionText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Ex19 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Ex19">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <assessesConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#AddSubtractLikeDenominators"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#AddAcross"/>
+        <correctAnswer>3/4</correctAnswer>
+        <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficultyLevel>
+        <operandA>3/8</operandA>
+        <operandB>3/8</operandB>
+        <operationType>add</operationType>
+        <questionText>Calculate 3/8 + 3/8. Give your answer in its simplest form.</questionText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Ex20 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Ex20">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <assessesConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#AddSubtractLikeDenominators"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#AddAcross"/>
+        <correctAnswer>2/3</correctAnswer>
+        <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</difficultyLevel>
+        <operandA>7/9</operandA>
+        <operandB>1/9</operandB>
+        <operationType>sub</operationType>
+        <questionText>Calculate 7/9 − 1/9. Give your answer in its simplest form.</questionText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Ex21 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Ex21">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <assessesConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#AddSubtractUnlikeDenominators"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#AddAcross"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#DenominatorOnlyConversion"/>
+        <correctAnswer>3/4</correctAnswer>
+        <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficultyLevel>
+        <operandA>1/2</operandA>
+        <operandB>1/4</operandB>
+        <operationType>add</operationType>
+        <questionText>Calculate 1/2 + 1/4.</questionText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Ex22 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Ex22">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <assessesConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#AddSubtractUnlikeDenominators"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#AddAcross"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#DenominatorOnlyConversion"/>
+        <correctAnswer>11/12</correctAnswer>
+        <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficultyLevel>
+        <operandA>2/3</operandA>
+        <operandB>1/4</operandB>
+        <operationType>add</operationType>
+        <questionText>Calculate 2/3 + 1/4.</questionText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Ex23 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Ex23">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <assessesConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#AddSubtractUnlikeDenominators"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#AddAcross"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#DenominatorOnlyConversion"/>
+        <correctAnswer>5/12</correctAnswer>
+        <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficultyLevel>
+        <operandA>3/4</operandA>
+        <operandB>1/3</operandB>
+        <operationType>sub</operationType>
+        <questionText>Calculate 3/4 − 1/3.</questionText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Ex24 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Ex24">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <assessesConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#AddSubtractUnlikeDenominators"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#AddAcross"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#DenominatorOnlyConversion"/>
+        <correctAnswer>29/24</correctAnswer>
+        <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</difficultyLevel>
+        <operandA>5/6</operandA>
+        <operandB>3/8</operandB>
+        <operationType>add</operationType>
+        <questionText>Calculate 5/6 + 3/8. You may give an improper fraction or a mixed number.</questionText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Ex25 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Ex25">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <assessesConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#MixedNumbers"/>
+        <correctAnswer>2 1/3</correctAnswer>
+        <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficultyLevel>
+        <operandA>7/3</operandA>
+        <operationType>to_mixed</operationType>
+        <questionText>Write 7/3 as a mixed number (e.g. type 1 2/5).</questionText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Ex26 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Ex26">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <assessesConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#MixedNumbers"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#MixedAddWhole"/>
+        <correctAnswer>9/4</correctAnswer>
+        <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficultyLevel>
+        <operandA>2 1/4</operandA>
+        <operationType>to_improper</operationType>
+        <questionText>Write 2 1/4 as an improper fraction.</questionText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Ex27 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Ex27">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <assessesConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#MixedNumbers"/>
+        <correctAnswer>2 3/4</correctAnswer>
+        <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficultyLevel>
+        <operandA>11/4</operandA>
+        <operationType>to_mixed</operationType>
+        <questionText>Write 11/4 as a mixed number (e.g. type 1 2/5).</questionText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Ex28 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Ex28">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <assessesConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#MixedNumbers"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#MixedAddWhole"/>
+        <correctAnswer>17/5</correctAnswer>
+        <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</difficultyLevel>
+        <operandA>3 2/5</operandA>
+        <operationType>to_improper</operationType>
+        <questionText>Write 3 2/5 as an improper fraction.</questionText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Ex29 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Ex29">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <assessesConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#MultiplyingFractions"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#CrossMultiplication"/>
+        <correctAnswer>1/6</correctAnswer>
+        <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficultyLevel>
+        <operandA>1/2</operandA>
+        <operandB>1/3</operandB>
+        <operationType>mul</operationType>
+        <questionText>Calculate 1/2 × 1/3.</questionText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Ex30 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Ex30">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <assessesConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#MultiplyingFractions"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#CrossMultiplication"/>
+        <correctAnswer>1/2</correctAnswer>
+        <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficultyLevel>
+        <operandA>2/3</operandA>
+        <operandB>3/4</operandB>
+        <operationType>mul</operationType>
+        <questionText>Calculate 2/3 × 3/4. Give your answer in its simplest form.</questionText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Ex31 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Ex31">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <assessesConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#MultiplyingFractions"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#CrossMultiplication"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#MultiplyWholeBoth"/>
+        <correctAnswer>6/5</correctAnswer>
+        <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficultyLevel>
+        <operandA>3/5</operandA>
+        <operandB>2</operandB>
+        <operationType>mul</operationType>
+        <questionText>Calculate 3/5 × 2.</questionText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Ex32 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Ex32">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <assessesConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#MultiplyingFractions"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#CrossMultiplication"/>
+        <correctAnswer>1/6</correctAnswer>
+        <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</difficultyLevel>
+        <operandA>4/9</operandA>
+        <operandB>3/8</operandB>
+        <operationType>mul</operationType>
+        <questionText>Calculate 4/9 × 3/8. Give your answer in its simplest form.</questionText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Ex33 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Ex33">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <assessesConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#DividingFractions"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#InvertFirstFraction"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#NoInversion"/>
+        <correctAnswer>2</correctAnswer>
+        <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficultyLevel>
+        <operandA>1/2</operandA>
+        <operandB>1/4</operandB>
+        <operationType>div</operationType>
+        <questionText>Calculate 1/2 ÷ 1/4.</questionText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Ex34 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Ex34">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <assessesConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#DividingFractions"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#InvertFirstFraction"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#NoInversion"/>
+        <correctAnswer>4</correctAnswer>
+        <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficultyLevel>
+        <operandA>2/3</operandA>
+        <operandB>1/6</operandB>
+        <operationType>div</operationType>
+        <questionText>Calculate 2/3 ÷ 1/6.</questionText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Ex35 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Ex35">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <assessesConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#DividingFractions"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#InvertFirstFraction"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#NoInversion"/>
+        <correctAnswer>15/8</correctAnswer>
+        <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficultyLevel>
+        <operandA>3/4</operandA>
+        <operandB>2/5</operandB>
+        <operationType>div</operationType>
+        <questionText>Calculate 3/4 ÷ 2/5.</questionText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Ex36 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Ex36">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+        <assessesConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#DividingFractions"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#InvertFirstFraction"/>
+        <targetsMisconception rdf:resource="http://www.semanticweb.org/fractutor/ontology#NoInversion"/>
+        <correctAnswer>3/4</correctAnswer>
+        <difficultyLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</difficultyLevel>
+        <operandA>5/6</operandA>
+        <operandB>10/9</operandB>
+        <operationType>div</operationType>
+        <questionText>Calculate 5/6 ÷ 10/9. Give your answer in its simplest form.</questionText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#FractionNotation -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#FractionNotation">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#RepresentationConcept"/>
+        <hasHint rdf:resource="http://www.semanticweb.org/fractutor/ontology#Hint_FractionNotation_1"/>
+        <hasHint rdf:resource="http://www.semanticweb.org/fractutor/ontology#Hint_FractionNotation_2"/>
+        <hasWorkedExample rdf:resource="http://www.semanticweb.org/fractutor/ontology#WorkedExample_FractionNotation"/>
+        <curriculumOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</curriculumOrder>
+        <description>A fraction a/b describes a whole split into b equal parts, of which a are taken. The denominator (bottom) names the size of the parts; the numerator (top) counts them.</description>
+        <displayName>Fraction notation</displayName>
+        <rdfs:label xml:lang="en">Fraction notation</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Hint_AddSubtractLikeDenominators_1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Hint_AddSubtractLikeDenominators_1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Hint"/>
+        <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+        <hintText>The parts are the same size - does the denominator need to change?</hintText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Hint_AddSubtractLikeDenominators_2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Hint_AddSubtractLikeDenominators_2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Hint"/>
+        <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+        <hintText>Add/subtract the numerators only, keep the denominator, then simplify.</hintText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Hint_AddSubtractUnlikeDenominators_1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Hint_AddSubtractUnlikeDenominators_1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Hint"/>
+        <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+        <hintText>You can only add parts of the same size. What is a common denominator?</hintText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Hint_AddSubtractUnlikeDenominators_2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Hint_AddSubtractUnlikeDenominators_2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Hint"/>
+        <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+        <hintText>Find the LCM of the denominators, convert BOTH fractions, then add the numerators.</hintText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Hint_ComparingFractions_1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Hint_ComparingFractions_1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Hint"/>
+        <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+        <hintText>Can you write both fractions with the same denominator?</hintText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Hint_ComparingFractions_2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Hint_ComparingFractions_2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Hint"/>
+        <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+        <hintText>Use a common denominator (e.g. multiply the two denominators), then compare numerators.</hintText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Hint_DividingFractions_1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Hint_DividingFractions_1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Hint"/>
+        <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+        <hintText>Remember KCF: Keep, Change, Flip.</hintText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Hint_DividingFractions_2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Hint_DividingFractions_2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Hint"/>
+        <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+        <hintText>Keep the first fraction, change ÷ to ×, flip the second fraction, then multiply and simplify.</hintText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Hint_EquivalentFractions_1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Hint_EquivalentFractions_1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Hint"/>
+        <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+        <hintText>What did the denominator get multiplied by?</hintText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Hint_EquivalentFractions_2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Hint_EquivalentFractions_2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Hint"/>
+        <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+        <hintText>Multiply the numerator by the SAME number as the denominator.</hintText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Hint_FractionNotation_1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Hint_FractionNotation_1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Hint"/>
+        <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+        <hintText>How many equal parts make the whole? That number goes on the bottom.</hintText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Hint_FractionNotation_2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Hint_FractionNotation_2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Hint"/>
+        <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+        <hintText>Write (parts we want) / (total number of equal parts).</hintText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Hint_MixedNumbers_1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Hint_MixedNumbers_1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Hint"/>
+        <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+        <hintText>How many times does the denominator go into the numerator (or how many parts are in each whole)?</hintText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Hint_MixedNumbers_2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Hint_MixedNumbers_2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Hint"/>
+        <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+        <hintText>Improper→mixed: divide, the remainder is the new numerator. Mixed→improper: whole × denominator + numerator.</hintText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Hint_MultiplyingFractions_1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Hint_MultiplyingFractions_1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Hint"/>
+        <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+        <hintText>Fractions are multiplied straight across.</hintText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Hint_MultiplyingFractions_2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Hint_MultiplyingFractions_2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Hint"/>
+        <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+        <hintText>Numerator × numerator over denominator × denominator; write whole numbers as k/1; simplify.</hintText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Hint_SimplifyingFractions_1 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Hint_SimplifyingFractions_1">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Hint"/>
+        <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hintLevel>
+        <hintText>Is there a number that divides both the top and the bottom?</hintText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#Hint_SimplifyingFractions_2 -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#Hint_SimplifyingFractions_2">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Hint"/>
+        <hintLevel rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</hintLevel>
+        <hintText>Find the highest common factor (HCF) and divide both numbers by it.</hintText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#InvertFirstFraction -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#InvertFirstFraction">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Misconception"/>
+        <relatedToConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#DividingFractions"/>
+        <remediatedBy rdf:resource="http://www.semanticweb.org/fractutor/ontology#DividingFractions"/>
+        <diagnosticRule>INVERT_FIRST</diagnosticRule>
+        <displayName>Inverting the wrong fraction</displayName>
+        <feedbackText>You flipped the first fraction. Keep the first fraction, Change ÷ to ×, and Flip the SECOND one.</feedbackText>
+        <rdfs:label xml:lang="en">Inverting the wrong fraction</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#MixedAddWhole -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#MixedAddWhole">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Misconception"/>
+        <relatedToConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#MixedNumbers"/>
+        <remediatedBy rdf:resource="http://www.semanticweb.org/fractutor/ontology#MixedNumbers"/>
+        <diagnosticRule>MIXED_ADD_WHOLE</diagnosticRule>
+        <displayName>Whole number added to numerator</displayName>
+        <feedbackText>Each whole contains &apos;denominator&apos; parts, so multiply the whole number by the denominator first, then add the numerator.</feedbackText>
+        <rdfs:label xml:lang="en">Whole number added to numerator</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#MixedNumbers -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#MixedNumbers">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#ConversionConcept"/>
+        <hasDirectPrerequisite rdf:resource="http://www.semanticweb.org/fractutor/ontology#FractionNotation"/>
+        <hasHint rdf:resource="http://www.semanticweb.org/fractutor/ontology#Hint_MixedNumbers_1"/>
+        <hasHint rdf:resource="http://www.semanticweb.org/fractutor/ontology#Hint_MixedNumbers_2"/>
+        <hasWorkedExample rdf:resource="http://www.semanticweb.org/fractutor/ontology#WorkedExample_MixedNumbers"/>
+        <curriculumOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</curriculumOrder>
+        <description>An improper fraction (numerator ≥ denominator) can be written as a mixed number: 7/3 = 2 1/3. To go back, multiply the whole number by the denominator and add the numerator.</description>
+        <displayName>Mixed numbers &amp; improper fractions</displayName>
+        <rdfs:label xml:lang="en">Mixed numbers &amp; improper fractions</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#MultiplyWholeBoth -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#MultiplyWholeBoth">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Misconception"/>
+        <relatedToConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#MultiplyingFractions"/>
+        <remediatedBy rdf:resource="http://www.semanticweb.org/fractutor/ontology#MultiplyingFractions"/>
+        <diagnosticRule>MULTIPLY_WHOLE_BOTH</diagnosticRule>
+        <displayName>Whole number multiplies numerator and denominator</displayName>
+        <feedbackText>Multiplying both the numerator and denominator by the same number gives an EQUIVALENT fraction, not a bigger one. Write the whole number as k/1 and multiply straight across.</feedbackText>
+        <rdfs:label xml:lang="en">Whole number multiplies numerator and denominator</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#MultiplyingFractions -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#MultiplyingFractions">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#MultiplicativeOperationConcept"/>
+        <hasDirectPrerequisite rdf:resource="http://www.semanticweb.org/fractutor/ontology#SimplifyingFractions"/>
+        <hasHint rdf:resource="http://www.semanticweb.org/fractutor/ontology#Hint_MultiplyingFractions_1"/>
+        <hasHint rdf:resource="http://www.semanticweb.org/fractutor/ontology#Hint_MultiplyingFractions_2"/>
+        <hasWorkedExample rdf:resource="http://www.semanticweb.org/fractutor/ontology#WorkedExample_MultiplyingFractions"/>
+        <curriculumOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</curriculumOrder>
+        <description>Multiply numerator by numerator and denominator by denominator, then simplify: 2/3 × 3/4 = 6/12 = 1/2. A whole number k can be written as k/1.</description>
+        <displayName>Multiplying fractions</displayName>
+        <rdfs:label xml:lang="en">Multiplying fractions</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#NoInversion -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#NoInversion">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Misconception"/>
+        <relatedToConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#DividingFractions"/>
+        <remediatedBy rdf:resource="http://www.semanticweb.org/fractutor/ontology#DividingFractions"/>
+        <diagnosticRule>NO_INVERSION</diagnosticRule>
+        <displayName>Multiplying without inverting</displayName>
+        <feedbackText>It looks like you multiplied instead of dividing. Dividing by a fraction means multiplying by its reciprocal - flip the second fraction first.</feedbackText>
+        <rdfs:label xml:lang="en">Multiplying without inverting</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#NotFullySimplified -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#NotFullySimplified">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Misconception"/>
+        <relatedToConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#SimplifyingFractions"/>
+        <remediatedBy rdf:resource="http://www.semanticweb.org/fractutor/ontology#SimplifyingFractions"/>
+        <diagnosticRule>NOT_SIMPLIFIED</diagnosticRule>
+        <displayName>Fraction not fully simplified</displayName>
+        <feedbackText>Your fraction is equivalent but not in its simplest form. Look for the highest common factor of the numerator and denominator and divide both by it.</feedbackText>
+        <rdfs:label xml:lang="en">Fraction not fully simplified</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#NotationReversed -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#NotationReversed">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Misconception"/>
+        <relatedToConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#FractionNotation"/>
+        <remediatedBy rdf:resource="http://www.semanticweb.org/fractutor/ontology#FractionNotation"/>
+        <diagnosticRule>NOTATION_REVERSED</diagnosticRule>
+        <displayName>Numerator and denominator reversed</displayName>
+        <feedbackText>It looks as if the numerator and denominator have swapped places. The denominator (bottom) is the total number of equal parts; the numerator (top) is how many parts we are talking about.</feedbackText>
+        <rdfs:label xml:lang="en">Numerator and denominator reversed</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#PartToPartConfusion -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#PartToPartConfusion">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Misconception"/>
+        <relatedToConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#FractionNotation"/>
+        <remediatedBy rdf:resource="http://www.semanticweb.org/fractutor/ontology#FractionNotation"/>
+        <diagnosticRule>PART_TO_PART</diagnosticRule>
+        <displayName>Part-to-part instead of part-to-whole</displayName>
+        <feedbackText>You compared one part with the other part. A fraction compares a part with the WHOLE, so the denominator must be the total number of items.</feedbackText>
+        <rdfs:label xml:lang="en">Part-to-part instead of part-to-whole</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#SimplifyingFractions -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#SimplifyingFractions">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#ConversionConcept"/>
+        <hasDirectPrerequisite rdf:resource="http://www.semanticweb.org/fractutor/ontology#EquivalentFractions"/>
+        <hasHint rdf:resource="http://www.semanticweb.org/fractutor/ontology#Hint_SimplifyingFractions_1"/>
+        <hasHint rdf:resource="http://www.semanticweb.org/fractutor/ontology#Hint_SimplifyingFractions_2"/>
+        <hasWorkedExample rdf:resource="http://www.semanticweb.org/fractutor/ontology#WorkedExample_SimplifyingFractions"/>
+        <curriculumOrder rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</curriculumOrder>
+        <description>A fraction is in its simplest form when the numerator and denominator share no common factor other than 1. Divide both by their highest common factor (HCF).</description>
+        <displayName>Simplifying fractions</displayName>
+        <rdfs:label xml:lang="en">Simplifying fractions</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#WholeNumberBias -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#WholeNumberBias">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#Misconception"/>
+        <relatedToConcept rdf:resource="http://www.semanticweb.org/fractutor/ontology#ComparingFractions"/>
+        <remediatedBy rdf:resource="http://www.semanticweb.org/fractutor/ontology#EquivalentFractions"/>
+        <diagnosticRule>WHOLE_NUMBER_BIAS</diagnosticRule>
+        <displayName>Whole-number bias when comparing</displayName>
+        <feedbackText>Bigger numbers in a fraction do not always mean a bigger fraction. Rewrite both fractions with a common denominator before comparing.</feedbackText>
+        <rdfs:label xml:lang="en">Whole-number bias when comparing</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#WorkedExample_AddSubtractLikeDenominators -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#WorkedExample_AddSubtractLikeDenominators">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#WorkedExample"/>
+        <explanationText>2/9 + 4/9 = (2 + 4)/9 = 6/9 = 2/3.</explanationText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#WorkedExample_AddSubtractUnlikeDenominators -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#WorkedExample_AddSubtractUnlikeDenominators">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#WorkedExample"/>
+        <explanationText>1/3 + 1/4: LCM(3, 4) = 12. 1/3 = 4/12, 1/4 = 3/12. 4/12 + 3/12 = 7/12.</explanationText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#WorkedExample_ComparingFractions -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#WorkedExample_ComparingFractions">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#WorkedExample"/>
+        <explanationText>Compare 2/3 and 3/5. Common denominator 15: 2/3 = 10/15, 3/5 = 9/15. 10 &gt; 9 so 2/3 &gt; 3/5.</explanationText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#WorkedExample_DividingFractions -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#WorkedExample_DividingFractions">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#WorkedExample"/>
+        <explanationText>3/5 ÷ 1/2 = 3/5 × 2/1 = 6/5 = 1 1/5.</explanationText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#WorkedExample_EquivalentFractions -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#WorkedExample_EquivalentFractions">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#WorkedExample"/>
+        <explanationText>2/5 = ?/15. 5 × 3 = 15, so multiply the numerator by 3 as well: 2 × 3 = 6, giving 6/15.</explanationText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#WorkedExample_FractionNotation -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#WorkedExample_FractionNotation">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#WorkedExample"/>
+        <explanationText>A cake is cut into 6 equal pieces and 5 are eaten. Total parts = 6 (denominator), parts eaten = 5 (numerator), so 5/6 was eaten.</explanationText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#WorkedExample_MixedNumbers -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#WorkedExample_MixedNumbers">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#WorkedExample"/>
+        <explanationText>13/5: 13 ÷ 5 = 2 remainder 3, so 13/5 = 2 3/5. Back again: 2 × 5 + 3 = 13, giving 13/5.</explanationText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#WorkedExample_MultiplyingFractions -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#WorkedExample_MultiplyingFractions">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#WorkedExample"/>
+        <explanationText>3/4 × 2/5 = (3 × 2)/(4 × 5) = 6/20 = 3/10.</explanationText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://www.semanticweb.org/fractutor/ontology#WorkedExample_SimplifyingFractions -->
+
+    <owl:NamedIndividual rdf:about="http://www.semanticweb.org/fractutor/ontology#WorkedExample_SimplifyingFractions">
+        <rdf:type rdf:resource="http://www.semanticweb.org/fractutor/ontology#WorkedExample"/>
+        <explanationText>Simplify 18/24. HCF(18, 24) = 6. 18 ÷ 6 = 3 and 24 ÷ 6 = 4, so 18/24 = 3/4.</explanationText>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // General axioms
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/fractutor/ontology#ComparisonConcept"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/fractutor/ontology#ConversionConcept"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/fractutor/ontology#OperationConcept"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/fractutor/ontology#RepresentationConcept"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/fractutor/ontology#Exercise"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/fractutor/ontology#Learner"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/fractutor/ontology#LearningConcept"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/fractutor/ontology#LearningResource"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/fractutor/ontology#Misconception"/>
+        </owl:members>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/fractutor/ontology#AddAcross"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/fractutor/ontology#AdditiveEquivalence"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/fractutor/ontology#CrossMultiplication"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/fractutor/ontology#DenominatorOnlyConversion"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/fractutor/ontology#InvertFirstFraction"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/fractutor/ontology#MixedAddWhole"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/fractutor/ontology#MultiplyWholeBoth"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/fractutor/ontology#NoInversion"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/fractutor/ontology#NotFullySimplified"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/fractutor/ontology#NotationReversed"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/fractutor/ontology#PartToPartConfusion"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/fractutor/ontology#WholeNumberBias"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://www.semanticweb.org/fractutor/ontology#AddSubtractLikeDenominators"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/fractutor/ontology#AddSubtractUnlikeDenominators"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/fractutor/ontology#ComparingFractions"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/fractutor/ontology#DividingFractions"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/fractutor/ontology#EquivalentFractions"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/fractutor/ontology#FractionNotation"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/fractutor/ontology#MixedNumbers"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/fractutor/ontology#MultiplyingFractions"/>
+            <rdf:Description rdf:about="http://www.semanticweb.org/fractutor/ontology#SimplifyingFractions"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Rules
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <rdf:Description rdf:about="urn:swrl#l">
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="urn:swrl#c">
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="urn:swrl#e">
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+    </rdf:Description>
+    <rdf:Description rdf:about="urn:swrl#m">
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Variable"/>
+    </rdf:Description>
+    <rdf:Description>
+        <rdfs:comment>R2: recommend introductory exercises for concepts under review.</rdfs:comment>
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+        <swrl:body>
+            <rdf:Description>
+                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                <rdf:first>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+                        <swrl:classPredicate rdf:resource="http://www.semanticweb.org/fractutor/ontology#Learner"/>
+                        <swrl:argument1 rdf:resource="urn:swrl#l"/>
+                    </rdf:Description>
+                </rdf:first>
+                <rdf:rest>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                        <rdf:first>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                <swrl:propertyPredicate rdf:resource="http://www.semanticweb.org/fractutor/ontology#needsReview"/>
+                                <swrl:argument1 rdf:resource="urn:swrl#l"/>
+                                <swrl:argument2 rdf:resource="urn:swrl#c"/>
+                            </rdf:Description>
+                        </rdf:first>
+                        <rdf:rest>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                <rdf:first>
+                                    <rdf:Description>
+                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                        <swrl:propertyPredicate rdf:resource="http://www.semanticweb.org/fractutor/ontology#assessesConcept"/>
+                                        <swrl:argument1 rdf:resource="urn:swrl#e"/>
+                                        <swrl:argument2 rdf:resource="urn:swrl#c"/>
+                                    </rdf:Description>
+                                </rdf:first>
+                                <rdf:rest>
+                                    <rdf:Description>
+                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                        <rdf:first>
+                                            <rdf:Description>
+                                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+                                                <swrl:classPredicate rdf:resource="http://www.semanticweb.org/fractutor/ontology#IntroductoryExercise"/>
+                                                <swrl:argument1 rdf:resource="urn:swrl#e"/>
+                                            </rdf:Description>
+                                        </rdf:first>
+                                        <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                                    </rdf:Description>
+                                </rdf:rest>
+                            </rdf:Description>
+                        </rdf:rest>
+                    </rdf:Description>
+                </rdf:rest>
+            </rdf:Description>
+        </swrl:body>
+        <swrl:head>
+            <rdf:Description>
+                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                <rdf:first>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                        <swrl:propertyPredicate rdf:resource="http://www.semanticweb.org/fractutor/ontology#recommendedExercise"/>
+                        <swrl:argument1 rdf:resource="urn:swrl#l"/>
+                        <swrl:argument2 rdf:resource="urn:swrl#e"/>
+                    </rdf:Description>
+                </rdf:first>
+                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+        </swrl:head>
+    </rdf:Description>
+    <rdf:Description>
+        <rdfs:comment>R1: a misconception triggers review of the concept that remediates it.</rdfs:comment>
+        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#Imp"/>
+        <swrl:body>
+            <rdf:Description>
+                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                <rdf:first>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#ClassAtom"/>
+                        <swrl:classPredicate rdf:resource="http://www.semanticweb.org/fractutor/ontology#Learner"/>
+                        <swrl:argument1 rdf:resource="urn:swrl#l"/>
+                    </rdf:Description>
+                </rdf:first>
+                <rdf:rest>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                        <rdf:first>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                <swrl:propertyPredicate rdf:resource="http://www.semanticweb.org/fractutor/ontology#holdsMisconception"/>
+                                <swrl:argument1 rdf:resource="urn:swrl#l"/>
+                                <swrl:argument2 rdf:resource="urn:swrl#m"/>
+                            </rdf:Description>
+                        </rdf:first>
+                        <rdf:rest>
+                            <rdf:Description>
+                                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                                <rdf:first>
+                                    <rdf:Description>
+                                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                                        <swrl:propertyPredicate rdf:resource="http://www.semanticweb.org/fractutor/ontology#remediatedBy"/>
+                                        <swrl:argument1 rdf:resource="urn:swrl#m"/>
+                                        <swrl:argument2 rdf:resource="urn:swrl#c"/>
+                                    </rdf:Description>
+                                </rdf:first>
+                                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                            </rdf:Description>
+                        </rdf:rest>
+                    </rdf:Description>
+                </rdf:rest>
+            </rdf:Description>
+        </swrl:body>
+        <swrl:head>
+            <rdf:Description>
+                <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#AtomList"/>
+                <rdf:first>
+                    <rdf:Description>
+                        <rdf:type rdf:resource="http://www.w3.org/2003/11/swrl#IndividualPropertyAtom"/>
+                        <swrl:propertyPredicate rdf:resource="http://www.semanticweb.org/fractutor/ontology#needsReview"/>
+                        <swrl:argument1 rdf:resource="urn:swrl#l"/>
+                        <swrl:argument2 rdf:resource="urn:swrl#c"/>
+                    </rdf:Description>
+                </rdf:first>
+                <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+            </rdf:Description>
+        </swrl:head>
+    </rdf:Description>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+
