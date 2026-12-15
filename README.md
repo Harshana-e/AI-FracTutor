@@ -1,6 +1,6 @@
 # FracTutor – an ontology-driven Intelligent Tutoring System for fractions
 
-COM7032M Artificial Intelligence – ITS prototype. Domain: fraction arithmetic for
+COM7032M Artificial Intelligence Concepts – ITS prototype. Domain: fraction arithmetic for
 Key Stage 3 learners (ages 11–14).
 
 ## What is in this folder
