@@ -23,7 +23,7 @@ tutor still runs and falls back to Python-side reasoning.
 ```bash
 pip install -r requirements.txt
 python run.py                      # opens the login window
-python run.py --learner NICKNAME      # skip the login window
+python run.py --learner NICKNAME   # skip the login window
 python -m pytest -q tests          # run the test suite
 python simulate.py                 # re-run the simulation study
 ```
